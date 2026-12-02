@@ -45,7 +45,9 @@ Frontend: http://localhost:5173. API: http://localhost:8765.
 2. Crea una cuenta gratuita en [Render](https://render.com).
 3. Selecciona **New > Blueprint** y conecta el repositorio.
 4. Render leerá `render.yaml` y creará el backend y el frontend.
-5. En el servicio `opti-token-api`, añade tu `AI_API_KEY`.
+5. Los dos servicios están configurados con el plan gratuito. En `opti-token-api`, añade tu `AI_API_KEY` para habilitar llamadas al proveedor.
+
+Los servicios gratuitos pueden dormir cuando no se usan y el primer acceso puede tardar. El almacenamiento SQLite del backend es efímero en Render Free, por lo que su historial puede reiniciarse al reiniciar o volver a desplegar.
 
 ## Pruebas
 ```bash

@@ -2,8 +2,10 @@ services:
   - type: web
     name: opti-token-api
     runtime: docker
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
+    healthCheckPath: /api/health
     envVars:
       - key: DATABASE_PATH
         value: /app/opti_token.db
@@ -27,8 +29,6 @@ services:
   - type: web
     name: opti-token-web
     runtime: docker
+    plan: free
     dockerfilePath: ./frontend/Dockerfile
     dockerContext: ./frontend
-    envVars:
-      - key: VITE_API_URL
-        value: https://opti-token-api.onrender.com

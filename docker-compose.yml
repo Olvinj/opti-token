@@ -2,13 +2,14 @@ services:
   backend:
     build: ./backend
     env_file: ./backend/.env
-    ports: ["8765:8000"]
+    ports: ["8765:10000"]
     volumes: ["./backend/data:/app/data"]
     environment:
       DATABASE_PATH: /app/data/opti_token.db
+      PORT: 10000
   frontend:
     build: ./frontend
-    ports: ["5173:5173"]
+    ports: ["5173:10000"]
     environment:
       VITE_API_URL: http://localhost:8765
     depends_on: [backend]

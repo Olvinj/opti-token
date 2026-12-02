@@ -1,7 +1,7 @@
 import React,{useEffect,useState}from'react';
 import{LayoutDashboard,ScanText,Database,BrainCircuit,Blocks,History,ChartNoAxesCombined,Settings,Send,Copy,Check,RefreshCw,ShieldCheck,Menu}from'lucide-react';
 import{ResponsiveContainer,AreaChart,Area,XAxis,YAxis,Tooltip,BarChart,Bar,CartesianGrid}from'recharts';
-const API=import.meta.env.VITE_API_URL||'http://localhost:8765';
+const API=import.meta.env.VITE_API_URL||(window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1'?'http://localhost:8765':'https://opti-token-api.onrender.com');
 const money=n=>'$'+Number(n||0).toFixed(5);
 export default function App(){
  const [page,setPage]=useState('Dashboard'),[prompt,setPrompt]=useState('Hola, necesito que me expliques detalladamente qué es la inteligencia artificial y cómo funciona, por favor.'),[optimized,setOptimized]=useState(null),[result,setResult]=useState(null),[stats,setStats]=useState(null),[cache,setCache]=useState(null),[busy,setBusy]=useState(false),[err,setErr]=useState(''),[model,setModel]=useState('gpt-4o-mini'),[apiKey,setApiKey]=useState(localStorage.getItem('optiKey')||''),[copied,setCopied]=useState(false),[useCache,setUseCache]=useState(true),[fresh,setFresh]=useState(false);
