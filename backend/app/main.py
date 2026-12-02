@@ -74,7 +74,8 @@ def price(inp, out):
     return inp * PRICE_INPUT / 1_000_000 + out * PRICE_OUTPUT / 1_000_000
 
 def auth(x_api_key):
-    if API_KEY and x_api_key != API_KEY: raise HTTPException(401, "API key de aplicación inválida")
+    if API_KEY and PROVIDER_KEY and x_api_key != API_KEY:
+        raise HTTPException(401, "API key de aplicación inválida")
 
 class OptimizeIn(BaseModel):
     prompt: str = Field(min_length=1, max_length=30000)
