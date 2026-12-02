@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: opti-token-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: DATABASE_PATH
+        value: /app/opti_token.db
+      - key: CORS_ORIGINS
+        value: https://opti-token-web.onrender.com,http://localhost:5173
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_MODEL
+        value: gpt-4o-mini
+      - key: APP_API_KEY
+        generateValue: true
+      - key: PRICE_INPUT_PER_1M
+        value: "0.15"
+      - key: PRICE_OUTPUT_PER_1M
+        value: "0.60"
+      - key: CACHE_TTL_SECONDS
+        value: "86400"
+
+  - type: web
+    name: opti-token-web
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    envVars:
+      - key: VITE_API_URL
+        value: https://opti-token-api.onrender.com
