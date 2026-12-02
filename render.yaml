@@ -11,8 +11,6 @@ services:
         value: /app/opti_token.db
       - key: CORS_ORIGINS
         value: https://opti-token-web.onrender.com,http://localhost:5173
-      - key: AI_API_KEY
-        sync: false
       - key: AI_BASE_URL
         value: https://api.openai.com/v1
       - key: AI_MODEL
